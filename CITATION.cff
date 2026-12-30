@@ -3,6 +3,7 @@ message: "If you use this work, please cite the revised preprint and accompanyin
 type: dataset
 title: "Counting Data Center Capacity: IT Design, Interconnection, Contracted and Metered Megawatts in U.S. Public Statistics"
 version: "0.2.1"
+doi: "10.5281/zenodo.25802513"
 authors:
   - family-names: Abayomi
     given-names: Rachael

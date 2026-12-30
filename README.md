@@ -28,6 +28,6 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 
 To repeat the source checks, first run `python code/01_fetch.py` (it names two EIA files to save by hand), then `python code/02_build.py` and `python code/03_qa.py`.
 
-The calculation script works from the extracted inputs; it does not automatically refetch or re-verify original documents. The figure script uses the updated stats JSON and selected transcribed PJM time series stored in its source. The manuscript source, not the older technical-note generator, is authoritative. The package omits the superseded technical note; a Zenodo archive copy is planned.
+The calculation script works from the extracted inputs; it does not automatically refetch or re-verify original documents. The figure script uses the updated stats JSON and selected transcribed PJM time series stored in its source. The manuscript source, not the older technical-note generator, is authoritative. The package omits the superseded technical note; this version is archived on Zenodo.
 
-The source set is dated and purposive. Read the limitations in the preprint and review notes. Retain the original source snapshots if publishing or extending the dataset. Licenses: CC BY 4.0 for text and data; MIT for code. No DOI is claimed.
+The source set is dated and purposive. Read the limitations in the preprint and review notes. Retain the original source snapshots if publishing or extending the dataset. Licenses: CC BY 4.0 for text and data; MIT for code. DOI: https://doi.org/10.5281/zenodo.25802513
