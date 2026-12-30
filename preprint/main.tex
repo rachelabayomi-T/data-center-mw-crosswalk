@@ -1,0 +1,669 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.8in,bottom=0.9in,columnsep=0.25in,headsep=0.2in]{geometry}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,array,xcolor,booktabs}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\hypersetup{pdftitle={Counting Data Center Capacity: IT Design, Interconnection, Contracted and Metered Megawatts in U.S. Public Statistics},pdfauthor={Rachael Abayomi}}
+% section style: centred, bold, Roman numerals
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\normalfont\small\bfseries\centering}{\thesection.}{0.6em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\small\bfseries\centering}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt}{9pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{7pt}
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\figurename}{FIG.}
+\renewcommand{\tablename}{TABLE}
+\captionsetup{font=small,labelsep=colon,justification=centering,skip=6pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\makeatletter\renewcommand{\p@subsection}{\thesection\,}\makeatother
+\setlength{\tabcolsep}{4pt}\newcommand{\Tt}{\rule{0pt}{2.5ex}}
+\setlength{\parindent}{1em}\raggedbottom
+\setlength{\bibsep}{1pt}
+\renewcommand{\bibfont}{\footnotesize}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyhead[R]{\thepage}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.8}
+\emergencystretch=1.5em
+
+\begin{document}
+\twocolumn[%
+\begin{center}
+{\large\bfseries Counting Data Center Capacity: IT Design, Interconnection, Contracted and Metered Megawatts in U.S. Public Statistics\par}
+\vspace{10pt}
+{Rachael Abayomi$^{\ast}$\par}
+\vspace{3pt}
+{\small\itshape Independent Researcher, Seattle, Washington, USA\par}
+{\small ORCID: \href{https://orcid.org/0009-0004-4254-7685}{0009-0004-4254-7685}\par}
+\vspace{3pt}
+{\small (Dated: December 30, 2026)\par}
+\vspace{8pt}
+\begin{minipage}{0.88\textwidth}\small\setlength{\parindent}{1em}
+\noindent\textbf{Abstract.} 
+Megawatts (MW) reported for U.S. data centers are not interchangeable: they may describe computing infrastructure, a request for grid service, a contract, or measured demand. This paper constructs a crosswalk of 23 measures from a proposed federal survey, grid-operator documents, a state interconnection rule and utility tariff or forecast records. Each measure is classified by its boundary, basis, peak convention, unit and applicability. In this purposive sample, only 4 of 18 applicable definitions specify a peak interval, 6 of 11 state how site peaks are combined, and 5 of 19 specify the treatment of on-site generation. ERCOT's June 2026 reports identify 466,497 MW of tracked large loads, but the summed monthly peaks of approved loads were 3,900 MW; these figures have different project populations and statistical bases. The reported May 2026 queue was revised from 438,595 to 471,415 MW in a subsequent report, illustrating the importance of reporting vintage. A boundary-consistent conversion framework shows why gross load can exceed contracted grid demand under on-site generation or staged service. In an illustrative site with a facility-to-IT design ratio of 1.30 and gross peak utilization of 0.70, IT design and gross peak exceed the grid contract when the assumed on-site share of design load is above 23.1\% and 30.0\%, respectively. The paper proposes a six-part reporting label and seven refinements to proposed Form EIA-872 to support comparable statistics, infrastructure investment appraisal and electricity planning.\par
+\vspace{3pt}\noindent\textbf{Keywords:} data centers, electricity demand, large loads, interconnection, electricity tariffs, official statistics, Form EIA-872
+\end{minipage}
+\end{center}
+\vspace{14pt}]
+\begingroup\renewcommand{\thefootnote}{$\ast$}\footnotetext{\href{mailto:Rachael\_abayomi@berkeley.edu}{Rachael\_abayomi@berkeley.edu}}\endgroup
+
+\section{Introduction}\label{sec:intro}
+
+Data centers have become a central question in U.S. electricity planning. Grid operators, utilities, state commissions and federal agencies all publish figures for how large these facilities are and how large they will become. Almost all of those figures carry the same unit, the megawatt. They do not all measure the same thing.
+
+One record counts the power that a developer asked for. Another counts the power written into a contract. A third counts what the meter recorded, and a fourth counts only the computers inside the building. Treating these numbers as interchangeable can distort both infrastructure planning and financial analysis. The error is conceptual rather than arithmetic: a request queue is not a forecast of realized electricity consumption.
+
+The problem is now timely. On November 27, 2026, EIA proposed the Data Center Energy Consumption Survey, Form EIA-872, for facilities with at least 1~MW of IT design capacity \cite{fr}. The proposed form asks each facility for design, contracted and metered megawatts together \cite{eiains,eiaform}. Comments are due January 26, 2027. The answers will join three existing bodies of public data: ERCOT's large load queue, the large load adjustments in PJM's load forecast, and the contract terms in utility tariffs.
+
+Earlier work covers part of this ground. Reviews of data center energy estimates have shown how much results depend on sources and methods \cite{mytton22}, and analysts have called for better primary data \cite{masanet20,masanet24}. Work on computing equipment established long ago that the peak of a large group of servers stays well below the sum of their ratings \cite{fan07}. On capacity itself, EPRI separates nominal IT capacity, nameplate capacity and peak load \cite{epri}. Porkar and Ghassemi compare annual average demand, peak demand and grid connection capacity across national forecasts \cite{porkar}. Mytton and co-authors examine data center demand against grid capacity \cite{mytton23}. ERCOT itself cautions that three power measures in its December 2026 report have ``subtly different definitions'' \cite{impact}. The North American Electric Reliability Corporation (NERC) adopted a working definition of a large load that sets no megawatt threshold at all \cite{nerc}.
+
+This study complements that literature with a comparison at the level of the governing text: the survey instructions, commission rules, manuals and tariff sheets that decide what each published number means. It makes four contributions:
+(i) a crosswalk of 23 definitions, each tied to a page or section of its source;
+(ii) a small set of equations that link the measures and show which assumption each conversion needs;
+(iii) evidence from ERCOT, PJM and Dominion on how far the measures differ in practice, including how published totals are later restated; and
+(iv) a reporting label and specific changes to Form EIA-872.
+
+The paper is organized as follows. Section~\ref{sec:method} describes the records and the coding method. Section~\ref{sec:formal} sets out the formal relations. Section~\ref{sec:cross} presents the crosswalk, and Section~\ref{sec:evid} the evidence. Section~\ref{sec:conv} works through conversions and their sensitivity. Section~\ref{sec:disc} discusses reporting and limitations, and Section~\ref{sec:conc} concludes.
+
+\section{Records and method}\label{sec:method}
+
+\subsection{Records}
+
+The source set consists of public documents identified through December 30, 2026. It is a purposive, document-level sample of definitions and reported measures, not a systematic census of U.S. tariffs or facilities. Records fall into five groups.
+
+\textit{Federal survey.} The Federal Register notice \cite{fr}, the proposed respondent instructions \cite{eiains} and the prototype workbook \cite{eiaform} for Form EIA-872. We read the workbook's visible questions, cell notes and edit checks.
+
+\textit{Texas rule.} Section 25.194 of the Texas Administrative Code, title 16, effective October 8, 2026 \cite{tx}. We use the adopted text. It differs from the published proposal: the adopted definition of contracted peak demand adds that the amount is the one ultimately allocated by ERCOT.
+
+\textit{Grid operator records.} For ERCOT, four monthly large load status reports from March to June 2026 \cite{mar,apr,may,jun}, monthly operational overviews for July to November 2026 \cite{moo,moo11}, and the December 2026 data center report \cite{impact}. For PJM, Manual~19 \cite{m19}, the October 2026 order of the Federal Energy Regulatory Commission (FERC) on PJM's large load filing \cite{ferc}, and utility submissions to the load forecast \cite{aes26,aes27,dlc,exc,novec,dom}.
+
+\textit{Tariffs.} AEP Ohio's Schedule DCT \cite{aep}, and Dominion Energy Virginia's special terms for high load customers and Rate Schedule GS-5, effective January 1, 2027 \cite{gs5}.
+
+\textit{Reference values.} EPRI's 2026 report for observed ranges of power usage effectiveness (PUE) and peak utilization \cite{epri}.
+
+\subsection{Coding}
+
+A record enters the crosswalk if it defines, or directly reports, a power quantity for data centers or for a class of load that includes them. The unit of analysis is a measure, not a facility or a document; related measures from one document may appear as separate rows. Each entry is coded using Table~\ref{tab:attr}. Definitions are paraphrased, with source pinpoints in Appendix~\ref{app:pinpoints} and the accompanying CSV.
+
+\begin{table}[t]
+\caption{Attributes used to code each definition.}\label{tab:attr}
+\small
+\begin{tabular}{@{}L{0.22\columnwidth}L{0.72\columnwidth}@{}}
+\hline\hline
+Attribute & Question answered \\ \hline\Tt
+Boundary & Where on the site does the MW apply? \\
+Basis & Is it a design limit, a request, an approval, a contract, a forecast or a measurement? \\
+Peak rule & Over what interval and period, and how are the peaks of several sites combined? \\
+Unit & MW, kW, or kVA? \\
+Threshold & Is there a size cutoff? \\
+Pinpoint & Page, section or slide in the source \\ \hline\hline
+\end{tabular}
+\end{table}
+
+We also code three yes-or-no questions for each definition: does it state the peak interval, does it state how peaks are combined across sites, and does it state how on-site generation is treated? Appendix~\ref{app:coding} gives the rules.
+
+\subsection{Checks}
+
+A script searches each source document for a short marker phrase tied to each of the 23 entries, and for the published numbers that appear as text; all were found. Such checks establish that the words are present, not that a paraphrase is correct. ERCOT queue totals and status groups appear only as chart images and were transcribed by eye. Two arithmetic checks support the transcription: in each of the 17 bars used, the printed standalone and co-located parts add to the printed total within 1~MW, and the rounded June 2026 status groups sum to the printed 466.5~GW. The companion package includes the extracted values, scripts and source fingerprints, but not copies of publisher-owned documents.
+
+\section{Formal relations}\label{sec:formal}
+
+\subsection{A megawatt figure as a labeled quantity}
+
+A published figure is not only a number $x$. It is a number with a label,
+\begin{equation}
+M = \bigl(x;\; b,\, s,\, d,\, \tau,\, \sigma,\, u\bigr), \label{eq:label}
+\end{equation}
+where $b$ is the boundary, $s$ the basis, $d$ the date and ramp stage, $\tau$ the peak rule, $\sigma$ the rule for adding sites, and $u$ the unit and site definition. These fields identify whether two figures are commensurable. A numerical conversion requires additional information if their boundaries or bases differ; in some cases (such as requests versus observed demand) no deterministic conversion is justified.
+
+Figure~\ref{fig:bound} shows the three physical boundaries. On-site generation may serve facility load without passing through the utility meter, which matters (Sec.~\ref{sec:onsite}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/fig01_boundaries.pdf}
+\caption{Where each measure applies on a site. Labels such as D1 refer to the entries in Tables~\ref{tab:cw1} and~\ref{tab:cw2}. The diagram shows accounting boundaries, not an electrical layout.}\label{fig:bound}
+\end{figure*}
+
+\subsection{From IT design to metered peak}
+
+Let $P_{\mathrm{IT}}$ be IT design capacity and $P_{\mathrm{fac}}$ the design load of the whole facility. Define the design ratio
+\begin{equation}
+R = \frac{P_{\mathrm{fac}}}{P_{\mathrm{IT}}} \geq 1. \label{eq:R}
+\end{equation}
+$R$ is related to PUE but is not the same. PUE is normally an annual ratio of energy, while $R$ is a ratio of power at the design condition. Cooling load is higher in hot weather, so $R$ can exceed annual PUE. Measuring PUE itself also involves choices that affect the result \cite{brady13}.
+
+Let $C>0$ be contracted grid demand in real-power units, and define $h = C/P_{\mathrm{fac}}$ as the contract-to-design ratio. Let $P_{\mathrm{pk}}$ denote gross metered facility peak under a specified peak rule, and define the apparent peak-to-contract ratio
+\begin{equation}
+U = \frac{P_{\mathrm{pk}}}{C}. \label{eq:U}
+\end{equation}
+Then
+\begin{equation}
+P_{\mathrm{pk}} = U\,h\,R\,P_{\mathrm{IT}}. \label{eq:chain}
+\end{equation}
+Equation~(\ref{eq:chain}) is an identity, not a predictive model. Estimation requires $R$, $h$, and $U$ for a consistent site, time and peak convention. With grid-only supply, $U$ can represent peak-to-contract utilization; with behind-the-meter generation, it need not be bounded by one. PJM's demand-to-capacity factor is a related forecast convention, not a measured contract utilization rate \cite{m19}.
+
+\subsection{Adding sites}
+
+For loads $p_i(t)$, three totals are in public use:
+\begin{align}
+P^{\mathrm{sim}}_m &= \max_{t\in m}\sum_i p_i(t), \label{eq:sim}\\
+P^{\mathrm{non}}_m &= \sum_i \max_{t\in m} p_i(t), \label{eq:non}\\
+P^{\mathrm{all}} &= \sum_i \max_{t} p_i(t). \label{eq:all}
+\end{align}
+For a fixed set of loads, with aligned metering intervals and comparable boundaries, they are ordered,
+\begin{equation}
+P^{\mathrm{sim}}_m \leq P^{\mathrm{non}}_m \leq P^{\mathrm{all}}, \label{eq:order}
+\end{equation}
+and $P^{\mathrm{all}}$ cannot fall as the observation window expands if historical observations and the set of loads remain unchanged. The ratio $D_m = P^{\mathrm{non}}_m/P^{\mathrm{sim}}_m \geq 1$ measures how much the sites' peaks are spread out within the month.
+
+\subsection{Average and highest monthly peaks}
+
+EIA proposes to collect the mean of the monthly peaks \cite{eiains}. Let $P_m$ be the peak in month $m$. If load grows at a steady rate, $P_m = P_1 k^{\,m-1}$, and if $g$ denotes growth from the first to the twelfth monthly peak, so that $k=(1+g)^{1/11}$, then over twelve months
+\begin{equation}
+\frac{\overline{P}}{P_{\max}} = \frac{1-k^{-12}}{12\,(1-k^{-1})}. \label{eq:mean}
+\end{equation}
+The ratio is 1 for a flat load and falls as growth rises.
+
+\subsection{Billing floors}
+
+A tariff floor can cause billed demand to exceed measured demand. For AEP Ohio's new data center load after the ramp period, with $C>25$ in MW \cite{aep},
+\begin{equation}
+B_{\mathrm{AEP}}(C)=
+\begin{cases}
+15+0.85\,(C-25), & C\leq 75,\\[2pt]
+\min\{57.5+(C-75),\,0.85\,C\}, & C>75.
+\end{cases}\label{eq:aep}
+\end{equation}
+For Dominion's Schedule GS-5 the floors are \cite{gs5}
+\begin{equation}
+B_{T}(C)=0.85\,C,\qquad B_{G}(C)=0.60\,C, \label{eq:dom}
+\end{equation}
+for transmission and on-peak generation. Billed demand is the larger of the floor and the relevant metered or past-peak amount. Equations~(\ref{eq:aep}) and~(\ref{eq:dom}) leave out the past-peak terms, which both tariffs also contain.
+
+\subsection{On-site generation}\label{sec:onsiteeq}
+
+Suppose a site can supply a share $0\leq\gamma<1$ of its design load from dependable on-site generation and contracts for the remaining design requirement, so $C=(1-\gamma)P_{\mathrm{fac}}$. This is an assumed contract-sizing relationship, not a general rule for generator nameplate capacity. Gross facility load is distinct from contemporaneous grid imports; exports, storage, losses and generator availability can change the relationship. If the reported peak counts all load, whatever its source, then with $P_{\mathrm{pk}} = U_0P_{\mathrm{fac}}$ the apparent utilization is
+\begin{equation}
+U_{\mathrm{app}} = \frac{P_{\mathrm{pk}}}{C} = \frac{U_0}{1-\gamma}, \label{eq:uapp}
+\end{equation}
+which passes 1 when $\gamma > 1-U_0$. IT design capacity exceeds contracted load when
+\begin{equation}
+\gamma > 1-\frac{1}{R}. \label{eq:crit}
+\end{equation}
+The same algebra applies to a site in its ramp. If only a share $\rho$ of the full contract is in force, and the full contract equals the design load, then IT design capacity exceeds the contract when $\rho < 1/R$.
+
+Finally, let $\phi$ be the share of annual in-boundary facility electricity supplied by on-site generation. Assuming a consistent energy-accounting boundary, no exports, and no other unaccounted energy inputs, a purchased-electricity-to-IT-electricity proxy is
+\begin{equation}
+\mathrm{PUE}_{\mathrm{obs}} = (1-\phi)\,\mathrm{PUE}, \label{eq:pue}
+\end{equation}
+which understates total-electricity PUE when $\phi>0$ and falls below one (the theoretical minimum for correctly measured total-energy PUE) when $\phi > 1 - 1/\mathrm{PUE}$.
+
+\section{The crosswalk}\label{sec:cross}
+
+Tables~\ref{tab:cw1} and~\ref{tab:cw2} list the 23 measures. We summarize each concept in turn.
+
+\begin{table*}[t]
+\caption{Crosswalk, part 1: IT design capacity and requested or interconnection megawatts. Meanings are paraphrased from the governing text.}\label{tab:cw1}
+\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{0.032\textwidth}L{0.235\textwidth}L{0.16\textwidth}L{0.15\textwidth}L{0.15\textwidth}L{0.05\textwidth}L{0.11\textwidth}@{}}
+\hline\hline
+ID & Publisher: measure & Boundary & Basis & Peak rule & Unit & Threshold \\ \hline
+\multicolumn{7}{l}{\textit{IT design capacity}} \\
+D1 & EIA: IT design capacity (survey threshold) \cite{fr} & IT equipment only & Design & None (a ceiling, not a peak) & MW & 1 MW \\
+D2 & EIA: IT Design Capacity (Item 8) \cite{eiains} & IT equipment only & Design & None (a ceiling, not a peak) & MW & 1 MW; campus total for a campus \\
+D3 & EIA: Final IT Design Capacity (Item 13) \cite{eiains} & IT equipment only & Design, full build-out & None (a ceiling, not a peak) & MW & -- \\
+\hline
+\multicolumn{7}{l}{\textit{Requested and interconnection MW}} \\
+Q1 & PUCT: Requested peak demand \cite{tx} & Whole site, at the grid connection & Request & Customer's own peak; interval not stated & MW & 75 MW per site \\
+Q2 & ERCOT: Large load queue total \cite{jun} & Whole site, at the grid connection & Mixed: request, approval and metered & Mixed & MW & Large loads, not only data centers \\
+Q3 & ERCOT: Requested grid demand (October 2026 responses) \cite{impact} & Net at the grid connection & Request & Customer's own peak; totals are non-coincident & MW & 25 MW (RFI scope) \\
+Q4 & ERCOT: Approved to Energize \cite{jun} & Whole site, at the grid connection & Approval & Not stated & MW & -- \\
+Q5 & PJM: Capacity (large load adjustment) \cite{m19} & Facility load & Submission, firm or non-firm & Not stated & MW & 50 MW load shift/category \\
+Q6 & PJM: Large Load (proposed tariff definition) \cite{ferc} & Electrical site, one-mile affiliate rule & Size test & Cumulative peak; coincidence not stated & MW & 50 MW \\
+\hline\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Crosswalk, part 2: contracted demand, and metered peak with figures derived from it.}\label{tab:cw2}
+\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{0.032\textwidth}L{0.235\textwidth}L{0.16\textwidth}L{0.15\textwidth}L{0.15\textwidth}L{0.05\textwidth}L{0.11\textwidth}@{}}
+\hline\hline
+ID & Publisher: measure & Boundary & Basis & Peak rule & Unit & Threshold \\ \hline
+\multicolumn{7}{l}{\textit{Contracted demand}} \\
+C1 & EIA: Total Contracted Facility Load (Item 11) \cite{eiains} & Whole facility or campus, grid power only & Contract, or equipment rating if no contract & Not stated & MW & -- \\
+C6 & EIA: Final Total Contracted Facility Load (Item 12) \cite{eiains} & Whole facility or campus, grid power only & Plan or request, full build-out & Not stated & MW & -- \\
+C2 & PUCT: Contracted peak demand \cite{tx} & Whole site, at the grid connection & Contract, capped by grid allocation & Customer's own peak; interval not stated & MW & 75 MW per site \\
+C3 & AEP Ohio: Contract Capacity \cite{aep} & Customer meter at a single location & Contract & Monthly peak & kW & More than 25 MW \\
+C4 & Dominion: Contracted demand / kVA capacity of normal facilities \cite{gs5} & Customer account & Contract, sized on utility facilities & Not a peak: a facility rating & kVA and kW & 25 MW \\
+C5 & NOVEC: Contracted capacity \cite{novec} & Building service & Equipment rating & Not a peak: a facility rating & MW & 5 MW (large customer) \\
+\hline
+\multicolumn{7}{l}{\textit{Metered peak and derived figures}} \\
+M1 & EIA: Actual Average Peak Load (Item 14) \cite{eiains} & Whole facility or campus, grid plus on-site power & Measured & Mean of monthly peaks; 15 or 30 minutes & MW & -- \\
+M2 & EIA: Actual Average IT Peak Load (Item 15) \cite{eiains} & IT equipment only & Measured or estimated & Mean of monthly peaks; 15 or 30 minutes & MW & -- \\
+M3 & AEP Ohio: Monthly billing demand \cite{aep} & Customer meter & Measured, with contract floor & Highest 30 minutes in the month & kW & -- \\
+M4 & Dominion: Transmission demand billed \cite{gs5} & Customer meter & Measured, with contract floor & Highest 30 minutes in on-peak hours, with ratchet & kW & -- \\
+M5 & ERCOT: All-time non-simultaneous peak (`Observed Energized') \cite{jun} & Site & Measured & Each load's all-time peak, summed & MW & -- \\
+M6 & ERCOT: Non-simultaneous monthly peak \cite{jun} & Site & Measured & Each load's monthly peak, summed & MW & -- \\
+M7 & ERCOT: Simultaneous monthly peak \cite{jun} & Fleet & Measured & Peak of the sum & MW & -- \\
+M8 & PJM: Demand (large load adjustment) \cite{m19} & Facility load & Forecast & Forecast peak contribution & MW & 50 MW load shift/category \\
+\hline\hline
+\end{tabular}
+\end{table*}
+
+\subsection{IT design capacity}
+
+IT design capacity counts computing equipment only. EIA's instructions define it as the upper limit of IT load the infrastructure can support under the original design, without cooling or lighting \cite{eiains}. EPRI's nominal IT capacity is a close relative \cite{epri}.
+
+The Federal Register notice uses two phrases for the survey threshold. Its summary refers to a design capacity of at least 1~MW, and its detailed text refers to an IT design capacity of at least 1~MW \cite{fr}. The form and instructions use only the second. The two are not equivalent: at $R=1.3$, a facility with 1~MW of total design load has about 0.77~MW of IT design capacity and would fall outside the survey. For a campus, the test applies to the campus total, so a building below 1~MW can still be counted \cite{eiains}.
+
+\subsection{Requested and interconnection megawatts}
+
+Texas defines requested peak demand as the customer's own total non-coincident peak at a single site, before an interconnection agreement is signed \cite{tx}. ERCOT's queue adds up projects at every stage, from those with no studies submitted to those in operation \cite{jun}. In its September 2026 information request (responses reported in October), ERCOT distinguished 177.4~GW of requested grid demand from 184.3~GW of respondents' expected non-coincident gross peak demand for 2032, which includes on-site primary supply. These are developer submissions, not ERCOT forecasts; their different timing and definitions preclude interpreting the difference as observed on-site generation \cite{impact}.
+
+PJM does not publish an equivalent queue. Its ``capacity'' figures are submissions by utilities for the load forecast. Manual~19 explains that capacity here means the size of the facility as a load, not a supply resource \cite{m19}. The submissions are screened for maturity before they are filed, and PJM reviews them again. A PJM large load adjustment and an ERCOT queue total should therefore not be compared as if both were lists of customer requests.
+
+PJM also proposed a tariff definition of Large Load with a 50~MW cumulative peak at a single electrical site. In October 2026 FERC found the definition just and reasonable but rejected the tariff sheets that contained it, because they were tied to other parts of the filing \cite{ferc}. PJM filed its compliance revision on November 9, 2026 in ER26-3515-002 \cite{compliance}. The crosswalk records the definition considered in the October order rather than treating the rejected records as an operative tariff.
+
+\subsection{Contracted demand}
+
+This is the least consistent concept. The word ``contracted'' covers at least four different quantities.
+
+(1)~\textit{An agreed peak.} AEP Ohio's Contract Capacity is a mutually agreed monthly peak load. During the ramp, a separate and lower Load Ramp Contract Capacity applies, of at least 50\%, 65\%, 80\% and 90\% of the full amount in years one to four \cite{aep}. Two contract values therefore exist at once.
+
+(2)~\textit{A facility rating.} Dominion's terms set minimum demands on the kVA capacity of the normal facilities required to serve the load, while Schedule GS-5 sets them on contracted demand billed in kW \cite{gs5}. For the same electrical load, real power in kW equals apparent power in kVA multiplied by power factor. At a power factor of 0.95, a kVA rating is numerically 5.3\% above the corresponding kW value; the two contract bases cannot otherwise be assumed equivalent.
+
+(3)~\textit{An allocated amount.} In Texas, contracted peak demand is the requested amount as finally allocated by ERCOT and written into the standard agreement \cite{tx}. It can be lower than the customer asked for.
+
+(4)~\textit{An equipment rating.} The Northern Virginia Electric Cooperative (NOVEC) defines contracted capacity as the nameplate capacity of the building's electric service \cite{novec}. It is not an expected load.
+
+EIA's Item~11 combines two of these. It asks for the most power the facility may draw from the grid under its agreement and, where there is no agreement, for the rating of the utility service equipment \cite{eiains}. Both kinds of number would sit in one column with nothing to tell them apart.
+
+\subsection{Metered peak}
+
+Metered peaks differ in the interval, the hours counted and the way sites are combined. AEP Ohio uses the highest 30 minutes in the month \cite{aep}. Dominion's transmission demand uses the highest 30 minutes in on-peak hours, or 75\% of the recent summer peak if that is higher \cite{gs5}. EIA would accept whichever interval the utility bill uses, typically 15 or 30 minutes \cite{eiains}. Both tariffs then apply a contract floor, so a billed figure can be higher than anything the meter recorded.
+
+\subsection{How complete are the definitions?}
+
+Figure~\ref{fig:comp} shows which definitions answer the three yes-or-no questions. Where a peak interval is relevant, 4 of 18 definitions state one. Where peaks are combined across sites, 6 of 11 state the rule. Where on-site generation is relevant, 5 of 19 say how it is treated. Among measures with at least two applicable questions, only EIA's Item~14 answers all its applicable questions. These are descriptive counts within this sample, not estimates of prevalence across U.S. statistics.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig02_completeness.pdf}
+\caption{Whether each definition states its peak interval, its rule for combining peaks across sites, and its treatment of on-site generation. ``No'' means that the definition and its notes do not say; the answer may appear elsewhere in the same publisher's rules. n/a means that the question does not apply.}\label{fig:comp}
+\end{figure}
+
+\section{Evidence from public records}\label{sec:evid}
+
+\subsection{One total, several concepts}
+
+ERCOT's June 2026 total of 466,497~MW is the sum of six status groups \cite{jun}. No studies had been submitted for 257.6~GW, or 55\% of the total. Another 151.1~GW was under review, 11.8~GW had met the study requirements only, and 37.1~GW had met both the study and commitment requirements. These four groups carry project megawatts.
+
+The last two do not. ``Observed Energized'' (5.7~GW) is measured by each load's all-time peak consumption. ``Approved to Energize but not operational'' (3.2~GW) appears to be what remains of the approved amount after observed MW is subtracted: the two sum to 8.9~GW, and ERCOT reported 8,927~MW approved. The published total therefore adds requests to meter readings. The rounded observed group is about 1.2\% of the total, but the mixture of bases means the groups are not shares of one homogeneous quantity.
+
+Figure~\ref{fig:ladder} places five figures from the same report side by side. The sum of individual monthly peaks of approved loads was 3,900~MW in June, numerically 0.84\% of the tracked total and 43.7\% of approved MW. The first ratio is a scale comparison, not a queue realization probability; the second is a contemporaneous aggregate peak-to-approval ratio, not site-level utilization.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig03_ladder.pdf}
+\caption{Five ERCOT large load figures from one report, June 2026 \cite{jun}. The figures cover all tracked large loads, not data centers alone. The queue total includes about 5.7~GW that is measured by metered peak.}\label{fig:ladder}
+\end{figure}
+
+\subsection{Totals that move after publication}
+
+ERCOT prints a twelve-month history in each status report, so the same month can be read from several reports. Table~\ref{tab:vint} and Fig.~\ref{fig:vint} compare them. The totals up to February 2026 did not change across the reports we read. Those for March to May 2026 did. The May total rose by 7.5\% between the May and June reports, and the April total fell by 1.7\%.
+
+\begin{table}[t]
+\caption{ERCOT queue totals for 2026 as first and last published in the March to June reports \cite{mar,apr,may,jun}, and the ``Observed Energized'' group in each month's own report.}\label{tab:vint}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\hline\hline
+Month & First & Latest & Change & Observed \\
+ & (MW) & (MW) & & (GW) \\ \hline\Tt
+March & 410,618 & 418,998 & $+2.0\%$ & 5.8 \\
+April & 445,793 & 438,028 & $-1.7\%$ & 5.9 \\
+May & 438,595 & 471,415 & $+7.5\%$ & 7.1 \\
+June & 466,497 & 466,497 & -- & 5.7 \\
+\hline\hline
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig04_vintages.pdf}
+\caption{ERCOT tracked large load by snapshot month, May 2025 to June 2026. Circles show the latest published value and open squares the first, where the two differ \cite{mar,apr,may,jun}.}\label{fig:vint}
+\end{figure}
+
+The ``Observed Energized'' group shows a second effect. It is described as an all-time peak, yet it fell from 7.1~GW in May to 5.7~GW in June. By Eq.~(\ref{eq:all}), an all-time peak cannot fall for a fixed set of loads, so the set or the accounting must have changed. ERCOT's June report gives a general reason: in preparing for its new batch study process, it removed tickets found to be cancelled or duplicated and merged tickets that represented stages of one project \cite{jun}. It does not tie that change to this group. The practical lesson is that a queue figure needs the date of the report as well as the date of the snapshot.
+
+\subsection{Approved and observed load}
+
+Table~\ref{tab:obs} and Fig.~\ref{fig:obs} follow the approved loads through 2026. The summed monthly peak ranged from 43.0\% to 54.1\% of approved MW. Between September and October it rose from 4,132 to 5,115~MW while the approved amount did not change, so the ratio moved by more than ten points in one month. ERCOT's own report gives a range of about 44\% to 54\% since December 2025 and lists slower construction, more intermittent use and overstated needs as possible reasons \cite{impact}.
+
+\begin{table}[t]
+\caption{ERCOT loads approved to energize and their observed peaks in 2026, as reported for each month \cite{mar,may,jun,moo,moo11}. The April report restated March values and gave none for April. Utilization is the summed monthly peak divided by approved MW.}\label{tab:obs}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\hline\hline
+Month & Approved & Summed & Peak of & Util. \\
+ & (MW) & peaks (MW) & sum (MW) & (\%) \\ \hline\Tt
+March & 9,042 & 4,004 & 3,522 & 44.3 \\
+May & 9,062 & 3,900 & 3,701 & 43.0 \\
+June & 8,927 & 3,900 & 3,675 & 43.7 \\
+July & 9,456 & 4,370 & -- & 46.2 \\
+August & 9,456 & 4,316 & -- & 45.6 \\
+September & 9,456 & 4,132 & -- & 43.7 \\
+October & 9,456 & 5,115 & -- & 54.1 \\
+November & 9,456 & 4,833 & -- & 51.1 \\
+\hline\hline
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig05_observed.pdf}
+\caption{ERCOT approved large load and observed monthly peaks, 2026. Percentages show the summed monthly peak as a share of approved MW. No April value was published in the reports we read, and we found no simultaneous peak in the operational overviews used from July.}\label{fig:obs}
+\end{figure}
+
+Where both totals are given, the spread ratio $D_m$ was 1.137 in March, 1.054 in May and 1.061 in June. The aggregate simultaneous peak was close to the sum of individual peaks in these months; this does not establish that individual facilities have flat hourly profiles. The April report restated the March simultaneous peak from 3,522 to 3,701~MW, which lowers the March ratio to 1.083. Two details call for care: the May and June reports print the same summed peak of 3,900~MW, although the June report describes it as a slight decrease, and the March simultaneous value in the April report equals the May value in the May report.
+
+\subsection{Capacity and demand in PJM submissions}
+
+PJM asks utilities to submit both a capacity and a demand figure \cite{m19}. Table~\ref{tab:pjm} and Fig.~\ref{fig:pjm} show that filers relate the two in different ways. Four of the five selected filing/year pairs lie between 0.70 and 0.77 when rounded to two decimals. Exelon applies 80\% to projects with a signed transmission security agreement and 70\% otherwise \cite{exc}, which gives a higher ratio for PECO than for ComEd.
+
+\begin{table}[t]
+\caption{Capacity and demand in PJM large load submissions. Ratios are computed here from the filed totals. ComEd and PECO values are June to August averages. The submissions are not the values that PJM adopts.}\label{tab:pjm}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\hline\hline
+Filing & Year & Capacity & Demand & Ratio \\
+ & & (MW) & (MW) & \\ \hline\Tt
+AES Ohio, 2026 \cite{aes26} & 2033 & 6,335 & 4,435 & 0.70 \\
+AES Ohio, 2027 \cite{aes27} & 2033 & 6,485 & 6,485 & 1.00 \\
+Duquesne, 2027 \cite{dlc} & 2047 & 186 & 130 & 0.70 \\
+ComEd, 2027 \cite{exc} & 2047 & 10,475 & 7,482 & 0.71 \\
+PECO, 2027 \cite{exc} & 2047 & 1,550 & 1,195 & 0.77 \\
+\hline\hline
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig06_pjm_ratio.pdf}
+\caption{Ratio of demand to capacity by forecast year in five PJM submissions \cite{aes26,aes27,dlc,exc}. AES Ohio's 2027 filing states that capacity and demand are identical in its annual summary. Duquesne Light is shown from 2032, because rounding dominates its small earlier values.}\label{fig:pjm}
+\end{figure}
+
+AES Ohio illustrates the risk. Its 2026 submission implied a ratio of 0.70 \cite{aes26}. Its 2027 submission stated that capacity and demand were identical \cite{aes27}. For 2033, capacity rose by 2\% between the filings and demand rose by 46\%. An arithmetic decomposition holding the earlier demand-to-capacity ratio constant attributes roughly 95\% of the increase in submitted demand to the changed ratio (not to growth in submitted capacity). This is a decomposition of reported figures, not proof of why the filer changed its methodology.
+
+Screening adds a second layer. Duquesne Light began with 1,145~MW of requests from three projects. It weighted each by its estimated chance of completion, between 9.5\% and 27.5\%, and applied a 70\% utilization rate \cite{dlc}. After the probability weighting, developer ramp schedules and the utilization assumption, the long-run submitted values were 186~MW of capacity and 130~MW of demand. All three figures describe the same projects, and the last is 11.4\% of the first.
+
+\subsection{Contracts and meters}
+
+Dominion reported 47~GW across three types of data center agreements as of July 2025: 9.8~GW in electric service agreements, 7.1~GW in construction agreements and 30.1~GW in engineering agreements \cite{dom}. Its 2025 coincident data center peak was about 4~GW, or 41\% of the service agreements alone. Dominion forecasts 16.6~GW of demand by 2046, not 47~GW, and says directly that the gap reflects the difference between capacity and demand. The 41\% figure should not be used as a conversion factor. It mixes ramping, unused headroom and different dates.
+
+\section{Conversions and their sensitivity}\label{sec:conv}
+
+\subsection{A worked example}
+
+Table~\ref{tab:ex} applies the relations of Section~\ref{sec:formal} to one hypothetical site with 100~MW of IT design capacity. It assumes $R=1.30$, $h=1$ and $U=0.70$. The illustrative value of $R$ is informed by, but is not estimated from, EPRI's 2024 U.S. average PUE of 1.32 \cite{epri}. The chosen $U$ is numerically consistent with a 70\% factor used in selected PJM submissions \cite{dlc,exc} and falls within EPRI's reported peak-to-nameplate range of 62--80\% \cite{epri}. These are different denominators; neither source estimates this hypothetical site's contract utilization.
+
+\begin{table}[t]
+\caption{One hypothetical site, expressed seven ways. Assumes $R=1.30$, $h=1$, $U=0.70$, and new load after the ramp period.}\label{tab:ex}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llr@{}}
+\hline\hline
+Measure & Relation & MW \\ \hline\Tt
+IT design capacity & given & 100.0 \\
+Facility design load & Eq.~(\ref{eq:R}) & 130.0 \\
+Contracted demand & $h=1$ & 130.0 \\
+Metered peak & Eq.~(\ref{eq:chain}) & 91.0 \\
+AEP Ohio floor & Eq.~(\ref{eq:aep}) & 110.5 \\
+Dominion transmission floor & Eq.~(\ref{eq:dom}) & 110.5 \\
+Dominion generation floor & Eq.~(\ref{eq:dom}) & 78.0 \\ \hline\hline
+\end{tabular*}
+\end{table}
+
+The metered peak of 91~MW is close to the 100~MW IT figure. That is an accident of $U R = 0.91$, not a rule. Someone who used IT design capacity as a stand-in for metered peak would be nearly right here and wrong elsewhere.
+
+\subsection{Sensitivity}
+
+Figure~\ref{fig:heat} varies both ratios over illustrative ranges: $R$ from 1.1 to 1.5 and $U$ from 0.62 to 0.80. The ranges are motivated by the PUE and utilization figures discussed above, but are not empirical confidence intervals for the ratios in Eq.~(\ref{eq:chain}). The metered peak for 100~MW of IT design capacity then runs from 68 to 120~MW. With no site-specific information, a single factor taken from the central case of 91~MW could therefore be wrong by about 25\% on the low side or 32\% on the high side.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig07_conversion_heatmap.pdf}
+\caption{Metered facility peak implied by 100~MW of IT design capacity, from Eq.~(\ref{eq:chain}) with $h=1$.}\label{fig:heat}
+\end{figure}
+
+\subsection{Thresholds on a common basis}
+
+Thresholds use different bases: IT design, contracted or requested real power, and (in PJM's adjustment process) a load shift or category total, not necessarily a single site. Table~\ref{tab:thr} illustrates scale only, assuming the non-IT threshold equals one site's gross design load ($h=1$ for a contract or an analogous request ratio of one). For example, 75~MW would correspond to about 58~MW of IT design at $R=1.3$ under those assumptions. These are not equivalent regulatory eligibility thresholds.
+
+\begin{table}[t]
+\caption{Illustrative threshold-scale translations for three values of $R$, conditional on equating non-IT MW to one site's facility design load. Not regulatory equivalences.}\label{tab:thr}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\hline\hline
+Rule & Stated & \multicolumn{3}{c}{Restated (MW) at $R=$} \\
+ & (MW) & 1.1 & 1.3 & 1.5 \\ \hline\Tt
+EIA-872 (IT) & 1 & 1.1 & 1.3 & 1.5 \\
+AEP Ohio, Dominion & 25 & 22.7 & 19.2 & 16.7 \\
+PJM adjustment & 50 & 45.5 & 38.5 & 33.3 \\
+Texas \S25.194 & 75 & 68.2 & 57.7 & 50.0 \\ \hline\hline
+\end{tabular*}
+\end{table}
+
+\subsection{Billing floors}
+
+Figure~\ref{fig:floor} plots Eqs.~(\ref{eq:aep}) and~(\ref{eq:dom}). AEP Ohio's floor is often described as 85\% of contract. That is the cap, and it applies only above about 117~MW. Below that, the floor is a smaller share: 72.5\% at 50~MW, 76.7\% at 75~MW and 82.5\% at 100~MW. For a site that peaks at 70\% of its contract, the AEP Ohio floor is higher than the metered peak for any contract above about 42~MW. When the floor binds, billed demand reflects the applicable contractual minimum rather than the current meter reading (subject to any higher past-peak ratchet).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig08_floors.pdf}
+\caption{Contract floors as a function of contracted demand for new load after the ramp, from Eqs.~(\ref{eq:aep}) and~(\ref{eq:dom}), with a metered peak at 70\% of contract for comparison. Past-peak ratchets are not shown.}\label{fig:floor}
+\end{figure}
+
+\subsection{Averaging monthly peaks}
+
+Figure~\ref{fig:mean} plots Eq.~(\ref{eq:mean}). If the twelfth monthly peak is 50\% above the first, the mean is about 82\% of the maximum; if the peak doubles, the mean is about 72\%. ERCOT's approved loads give a real example: over May to November 2026 the mean of the summed monthly peaks was 4,367~MW and the highest was 5,115~MW, a ratio of 85.4\%. This is a fleet total over seven months, used to show the scale of the effect and not as a facility value. The distinction is especially relevant for growing facilities, although real monthly peaks need not follow a monotonic trajectory.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig09_mean_max.pdf}
+\caption{Average of twelve monthly peaks divided by the highest, for steady growth, from Eq.~(\ref{eq:mean}). The dashed line shows the ratio for ERCOT's approved loads over seven months.}\label{fig:mean}
+\end{figure}
+
+\subsection{On-site generation}\label{sec:onsite}
+
+EIA's Item~11 covers only power drawn from the grid. Its Item~14 covers all load, including the part met by on-site generation \cite{eiains}. The two sit on opposite sides of the generator, so their ratio is not a clean utilization rate. Figure~\ref{fig:onsite}(a) shows the effect. Suppose the example site has 50~MW of dependable on-site supply available at design conditions and contracts for 80~MW of grid power. If its monthly gross peaks are 91~MW throughout the reporting period, Item~14 would be 114\% of Item~11.
+
+Equation~(\ref{eq:crit}) adds a second consequence. At $R=1.3$, IT design capacity exceeds contracted load once on-site generation covers more than 23\% of design load. The instructions say that IT design capacity ``cannot exceed'' contracted load \cite{eiains}. The workbook flags such an entry and asks for a comment, but still accepts it \cite{eiaform}. A site in its ramp meets the same condition when less than 77\% of its contract is in force. Under AEP Ohio's minimum ramp, that covers years one and two.
+
+A third consequence concerns PUE, which EIA plans to calculate from reported data \cite{eiains}. The form asks for purchased electricity (Item~24) and IT electricity (Item~22) but not for electricity generated on site. Under the energy-accounting assumptions of Eq.~(\ref{eq:pue}), a proxy constructed solely from those items understates total-electricity PUE. At a true PUE of 1.32 this proxy falls below one once on-site supply exceeds 24.2\% of annual facility electricity (Fig.~\ref{fig:onsite}(b)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig10_onsite.pdf}
+\caption{Effect of on-site generation on two ratios built from Form EIA-872. (a) Reported peak over contracted load, from Eq.~(\ref{eq:uapp}); the circle marks the example in the text. (b) Purchased electricity over IT electricity, from Eq.~(\ref{eq:pue}). The horizontal axis is the share of design load in (a) and of annual electricity in (b).}\label{fig:onsite}
+\end{figure}
+
+\section{Discussion}\label{sec:disc}
+
+\subsection{A label for published figures}
+
+Many avoidable comparison errors can be reduced by publishing the six-part label in Eq.~(\ref{eq:label}):
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \textit{Boundary}: IT equipment, facility or grid connection, and whether on-site generation is netted out.
+\item \textit{Basis}: design, request, approval, contract, forecast or meter.
+\item \textit{Date and stage}: the snapshot date, the report date if they differ, and whether the figure is for today or full build-out.
+\item \textit{Peak rule}: the interval, the hours counted, and monthly, annual or all-time.
+\item \textit{Addition rule}: coincident or not, and whether projects are screened or weighted.
+\item \textit{Unit and site}: MW or MVA, and what counts as one site.
+\end{enumerate}
+For example: ``3,900~MW, at the grid connection, metered, June 2026 as reported June 19, 2026, highest value in the month with interval not stated, sum of individual peaks, sites approved to energize.''
+
+Table~\ref{tab:need} turns the same idea into a guide for users. It lists what each common conversion needs and what goes wrong without it.
+
+\begin{table*}[t]
+\caption{What each conversion needs.}\label{tab:need}
+\small
+\begin{tabular}{@{}L{0.24\textwidth}L{0.32\textwidth}L{0.40\textwidth}@{}}
+\hline\hline
+Conversion & Information needed & Common error \\ \hline\Tt
+IT design to facility load & Design ratio $R$ at peak conditions & Using annual PUE, which can understate cooling at the peak \\
+Facility load to contract & Headroom, ramp stage, on-site generation & Assuming the contract equals the design load from the first year \\
+Contract to metered peak & Utilization $U$ and its date & Applying a mature-site ratio to a site that is still ramping \\
+Billed demand versus metered peak & Actual meter value, tariff floor and ratchets & Assuming the meter value is recoverable when a floor binds \\
+Queue to expected demand & Project-level deduplication, completion probabilities, timing and load assumptions & Treating requests as a forecast \\
+Site peaks to system peak & Coincidence factor & Adding non-coincident peaks and calling the sum system demand \\
+One report to a later one & Report date and revision history & Reading a restatement as growth \\ \hline\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Suggestions for Form EIA-872}
+
+The proposed form could settle many of these questions, because it asks each facility for design, contracted and metered megawatts together. Seven changes would help.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Use ``IT design capacity'' wherever the threshold is stated, including the notice summary.
+\item Reword the current and final IT design comparisons with contracted load (Items 8/11 and 13/12). Name ramping and on-site generation as accepted reasons, so that correct entries are not changed to satisfy the check.
+\item Apply that comparison to campuses. The workbook adds up IT design capacity by campus and shows it beside the campus contract, but does not compare the two \cite{eiaform}.
+\item Add a flag that shows whether Item~11 is an agreed demand or an equipment rating. State whether a site in its ramp should report the current step or the full contract, and how to convert a contract written in kVA. The present guidance covers generators and transformers \cite{eiains}.
+\item Collect the highest monthly peak along with the average, and request contemporaneous grid imports and on-site supply at the gross peak, with an explicit averaging interval.
+\item Collect annual on-site electricity consumed within the facility boundary, separating generation, exports and storage where relevant, so energy-based PUE can be calculated consistently.
+\item State the addition rule with every published total. Identify sums of facility peaks as non-coincident; report the population, observation interval and vintage.
+\end{enumerate}
+
+\subsection{Implications for capital planning and unit economics}
+
+For a development budget $K$, capital intensity should be reported as $K/P_{\mathrm{IT}}$ for computing design, $K/P_{\mathrm{fac}}$ for gross facility design, or $K/C$ for contracted grid access, only when the numerator and denominator cover the same project scope and phase. These are different metrics. In the worked example, a single identical budget produces a cost per IT MW that is 30\% higher than cost per facility-design MW. If an investment model uses contracted MW to estimate delivered computing capacity, it must separately model the design ratio, ramp stage and on-site supply.
+
+Tariff exposure also depends on the billing basis. Let $r$ be a monthly demand-charge rate in dollars per kW and suppose the relevant metered peak is 91~MW and AEP Ohio's post-ramp floor is 110.5~MW, with no higher ratchet. The incremental monthly charge attributable to the floor, relative to charging the same rate on measured demand, is $19{,}500r$ dollars. The rate itself depends on service voltage: AEP Ohio's schedule lists a base distribution demand charge for secondary and primary service but none for transmission service, where the demand floor applies through riders billed on demand \cite{aep}. This is a conditional illustration, not an estimate of a particular customer's bill; energy charges, other tariff components, and contractual terms must be modeled separately. Likewise, capacity investment tied to a request queue should be evaluated under explicit completion, ramp and coincidence scenarios rather than a uniform realization ratio.
+
+\subsection{Limitations}
+
+The crosswalk covers one proposed federal survey, two grid regions and three utilities' definitions. It is not a census, and other tariffs may define contracted demand in other ways. The definitions were coded once with AI assistance under the author's direction; independent inter-coder agreement was not assessed. The three yes-or-no questions ask only what a definition and its notes say. A publisher may answer them elsewhere.
+
+ERCOT's queue figures were read from chart images and cover all large loads, not only data centers. Several ERCOT values repeat across months or were restated, as noted. PJM submissions are inputs to a forecast and are not adopted values. The worked example is hypothetical, and the growth curve in Eq.~(\ref{eq:mean}) assumes steady growth, which real sites do not follow. The billing equations leave out past-peak terms, riders and mid-contract changes.
+
+The records are also changing. Form EIA-872 is a proposal, Schedule GS-5 takes effect on January 1, 2027, and FERC's October 2026 order accepted PJM's definition in substance but rejected the bundled tariff records and required a compliance filing. The analysis uses the dated order, not a determination of current enforceability. This paper describes tariffs and rules for statistical purposes and is not legal, rate or investment advice.
+
+\section{Concluding remarks}\label{sec:conc}
+
+The megawatt has become the common currency of data center policy, but it is not a single measure. We compared 23 public definitions and found four concepts beneath them, separated by three assumptions that are rarely stated. The definitions often leave out what a user most needs: the peak interval, the rule for adding sites and the treatment of on-site generation.
+
+The consequences are practical. A tracked large-load total can be more than one hundred times the sum of monthly peaks for the approved-load population, without implying that either is erroneous. The same month's queue can be restated by 7.5\% within weeks. One utility's submitted demand can rise by nearly half while submitted capacity rises by only about 2\%. Under specified contract-sizing assumptions, a proposed survey can flag a physically consistent relationship between its reported quantities.
+
+Improved labels address much of the ambiguity; additional measurements may still be needed to convert between fundamentally different quantities. The six-part label proposed here is short enough for a table note, and the changes suggested for Form EIA-872 are small. EIA's proposal is an unusual chance to set a consistent baseline, because the definitions are being written now.
+
+\section*{Acknowledgments and declarations}
+
+\textit{AI assistance.} Claude (Anthropic) assisted with source retrieval, initial analysis code, figures, drafting and a final check against the source documents. ChatGPT (OpenAI) assisted with source spot-checks, arithmetic and methodological review, editorial revision and final typesetting under the author's direction. The author is responsible for the content.
+
+\textit{Funding and competing interests.} This research received no funding. The author declares no competing interests.
+
+\textit{Data and code.} The companion package contains the crosswalk, extracted numerical inputs, calculation and figure scripts, and source links with fingerprints recorded during initial collection. Publisher-owned documents are not redistributed. This preprint has not undergone peer review.
+
+\textit{License.} This preprint is released under CC BY 4.0.
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\titleformat{\section}{\normalfont\small\bfseries\centering}{Appendix \thesection:}{0.5em}{}
+
+\section{Coding rules for completeness}\label{app:coding}
+
+\textit{Peak interval} is ``yes'' if the definition states the averaging interval of the peak, such as 30 minutes. It does not apply to design ceilings (D1--D3) or to equipment ratings (C4, C5).
+
+\textit{Coincidence rule} is ``yes'' if the definition says whether peaks are coincident or how they are combined. It applies to measures that are used to total several sites or customers (Q1--Q6, C2, M5--M8). It does not apply to a quantity defined for one meter, contract or facility.
+
+\textit{On-site generation} is ``yes'' if the definition says whether load served by on-site generation is included or excluded. It does not apply to IT-only measures.
+
+We looked for each answer in the definition, its notes and the item instructions. We did not credit answers found elsewhere in the same tariff or manual. This is strict by design: a reader who meets a published number usually has the definition at hand, not the whole rulebook.
+
+\section{From tariff text to equations}\label{app:tariff}
+
+\textit{AEP Ohio.} Schedule DCT, Sheet 223-4, sets the minimum demand for new load after the ramp in two bands of total contract capacity: 15,000~kW plus 85\% of the amount over 25,000~kW, up to 75,000~kW; and 57,500~kW plus all of the amount over 75,000~kW, but not more than 85\% of total contract capacity \cite{aep}. The bands meet at 75~MW, since $15+0.85\times50=57.5$. The cap binds when $57.5+(C-75)\geq0.85\,C$, that is, for $C\geq17.5/0.15\approx116.7$~MW. During the ramp the floor is 85\% of the Load Ramp Contract Capacity. New loads of affiliated companies are combined, which Eq.~(\ref{eq:aep}) does not show.
+
+\textit{Dominion.} Schedule GS-5 bills transmission demand on the highest of three amounts: on-peak 30-minute demand in the month, 75\% of the highest such demand in the June to September months of the preceding eleven, and 85\% of contracted demand. On-peak generation demand follows the same pattern with 60\% \cite{gs5}. The 85\% distribution floor applies only where delivery is below 69~kV.
+
+\textit{Example.} For $C=130$~MW, AEP Ohio's second band gives $57.5+55=112.5$~MW and the cap gives $110.5$~MW, so the floor is 110.5~MW. That is 19.5~MW above the 91~MW metered peak of the example site.
+
+\section{Source pinpoints}\label{app:pinpoints}
+Table~\ref{tab:pinpoints} identifies the cited location for each crosswalk row. See the companion CSV for definitions, source links and marker phrases.
+
+\begin{table}[h]
+\caption{Source locations for the 23 measures. Page references in the companion CSV give PDF page numbers where applicable.}\label{tab:pinpoints}
+\footnotesize
+\begin{tabular}{@{}L{0.10\columnwidth}L{0.84\columnwidth}@{}}
+\hline\hline
+ID & Source location \\ \hline
+D1 & Supplementary Information (4) \cite{fr} \\
+D2 & Item 8 \cite{eiains} \\
+D3 & Item 13 \cite{eiains} \\
+Q1 & \S{}25.194(c)(16) \cite{tx} \\
+Q2 & Slides 3 and 4 \cite{jun} \\
+Q3 & Page 12 and Glossary \cite{impact} \\
+Q4 & Slides 4 and 8 \cite{jun} \\
+Q5 & Attachment B, note 2 \cite{m19} \\
+Q6 & Paragraphs 16 and 27 \cite{ferc} \\
+C1 & Item 11 \cite{eiains} \\
+C6 & Item 12 \cite{eiains} \\
+C2 & \S{}25.194(c)(5) \cite{tx} \\
+C3 & Sheet 223-1 \cite{aep} \\
+C4 & Section XXVII.C; GS-5 IV and VI \cite{gs5} \\
+C5 & Slide 8 \cite{novec} \\
+M1 & Item 14 \cite{eiains} \\
+M2 & Item 15 \cite{eiains} \\
+M3 & Sheets 223-3 and 223-4 \cite{aep} \\
+M4 & GS-5 VI.A \cite{gs5} \\
+M5 & Slide 4 \cite{jun} \\
+M6 & Slide 8 \cite{jun} \\
+M7 & Slide 9 \cite{jun} \\
+M8 & Attachment B, note 7 \cite{m19} \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{fr} U.S. Energy Information Administration. Agency information collection proposed new survey (Form EIA-872, Data Center Energy Consumption Survey). \textit{Federal Register}, 91 FR 76760, Doc. 2026-24077, November 27, 2026. \href{https://www.federalregister.gov/d/2026-24077}{Source link}.
+\bibitem{eiains} U.S. Energy Information Administration. Form EIA-872, Data Center Energy Consumption Survey: respondent instructions (proposed), 2026. \href{https://www.eia.gov/survey/form/eia_872/proposed/instructions.pdf}{Source link}.
+\bibitem{eiaform} U.S. Energy Information Administration. Form EIA-872 prototype workbook, reporting year 2026. \href{https://www.eia.gov/survey/form/eia_872/proposed/form.xlsx}{Source link}.
+\bibitem{mytton22} D. Mytton and M. Ashtine. Sources of data center energy estimates: A comprehensive review. \textit{Joule}, 6(9):2032--2056, 2022. doi:\href{https://doi.org/10.1016/j.joule.2022.07.011}{10.1016/j.joule.2022.07.011}.
+\bibitem{masanet20} E. Masanet, A. Shehabi, N. Lei, S. Smith, and J. Koomey. Recalibrating global data center energy-use estimates. \textit{Science}, 367(6481):984--986, 2020. doi:\href{https://doi.org/10.1126/science.aba3758}{10.1126/science.aba3758}.
+\bibitem{masanet24} E. Masanet, N. Lei, and J. Koomey. To better understand AI's growing energy use, analysts need a data revolution. \textit{Joule}, 8(9):2427--2436, 2024. doi:\href{https://doi.org/10.1016/j.joule.2024.07.018}{10.1016/j.joule.2024.07.018}.
+\bibitem{fan07} X. Fan, W.-D. Weber, and L. A. Barroso. Power provisioning for a warehouse-sized computer. In \textit{Proc. 34th Annual International Symposium on Computer Architecture}, pages 13--23, 2007. doi:\href{https://doi.org/10.1145/1250662.1250665}{10.1145/1250662.1250665}.
+\bibitem{epri} EPRI. Powering intelligence 2026: Updated scenarios of U.S. data center electricity use and power strategies. Report 3002034696, February 2026. \href{https://www.epri.com/research/products/000000003002034696}{Source link}.
+\bibitem{porkar} B. Porkar and M. Ghassemi. U.S. data center growth through 2030: A critical review of grid adequacy and transmission expansion planning. arXiv:\href{https://arxiv.org/abs/2611.14759}{2611.14759}, 2026.
+\bibitem{mytton23} D. Mytton, M. Ashtine, S. Wheeler, and D. Wallom. Stretched grid? Managing data center energy demand and grid capacity. \textit{Oxford Open Energy}, 2:oiad014, 2023. doi:\href{https://doi.org/10.1093/ooenergy/oiad014}{10.1093/ooenergy/oiad014}.
+\bibitem{impact} ERCOT. Data Center State and Community Impact Report 2026, December 10, 2026. \href{https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf}{Source link}.
+\bibitem{nerc} NERC Large Loads Task Force. Characteristics and risks of emerging large loads. White paper, July 2025. \href{https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/whitepaper-characteristics-and-risks-of-emerging-large-loads.pdf}{Source link}.
+\bibitem{tx} Public Utility Commission of Texas. 16 TAC \S25.194, Large load interconnection standards. Project No. 58481, effective October 8, 2026. \href{https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/electric/25.194/25.194.pdf}{Source link}.
+\bibitem{mar} ERCOT. Large Load Interconnection Status Update, Technical Advisory Committee, March 26, 2026. \href{https://www.ercot.com/files/docs/2026/03/27/March-TAC-Report-Updated_03262026.pptx}{Source link}.
+\bibitem{apr} ERCOT. Large Load Interconnection Status Update, Large Load Working Group, April 24, 2026. \href{https://www.ercot.com/files/docs/2026/04/24/April-24-LLWG-Report_042426.pptx}{Source link}.
+\bibitem{may} ERCOT. Large Load Interconnection Status Update, Large Load Working Group, May 21, 2026. \href{https://www.ercot.com/files/docs/2026/05/21/May-21-LLWG-Report.pptx}{Source link}.
+\bibitem{jun} ERCOT. Large Load Interconnection Status Update, Large Load Working Group, June 19, 2026. \href{https://www.ercot.com/files/docs/2026/06/18/June-19-LLWG-Report.pptx}{Source link}.
+\bibitem{moo} ERCOT. Monthly Operational Overview, July, August, September and October 2026 editions. \href{https://www.ercot.com/files/docs/2026/08/17/ERCOT-Monthly-Operational-Overview-July-2026.pdf}{July}; \href{https://www.ercot.com/files/docs/2026/09/16/ERCOT-Monthly-Operational-Overview-August-2026.pdf}{August}; \href{https://www.ercot.com/files/docs/2026/10/16/ERCOT-Monthly-Operational-Overview-September.pdf}{September}; \href{https://www.ercot.com/files/docs/2026/11/17/ERCOT-Monthly-Operational-Overview-October-2026.pdf}{October}.
+\bibitem{moo11} ERCOT. Monthly Operational Overview, November 2026, December 17, 2026. \href{https://www.ercot.com/files/docs/2026/12/17/ERCOT-Monthly-Operational-Overview-November-2026.pdf}{Source link}.
+\bibitem{m19} PJM Interconnection. Manual 19: Load forecasting and analysis, revision 39, Attachment B, effective June 30, 2026. \href{https://www.pjm.com/-/media/DotCom/documents/manuals/m19.pdf}{Source link}.
+\bibitem{ferc} Federal Energy Regulatory Commission. \textit{PJM Interconnection, L.L.C.}, 197 FERC \P{} 61,019, Docket No. ER26-3515-000, October 9, 2026. \href{https://www.pjm.com/pjmfiles/directory/etariff/FercOrders/9207/20261009-er26-3515-000.pdf}{Source link}.
+\bibitem{compliance} PJM Interconnection. Compliance filing concerning Large Load Definition and Large Load Registry, FERC Docket ER26-3515-002, filed November 9, 2026, accession 20261109-5217. \href{https://elibrary.ferc.gov/eLibrary/docinfo?accession_Number=20261109-5217}{Source link}.
+\bibitem{aes26} AES Ohio. 2026 large load forecast adjustment methodology document, January 6, 2026. \href{https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/dayton-documentation.pdf}{Source link}.
+\bibitem{aes27} AES Ohio. 2027 PJM large load adjustment request. PJM Load Analysis Subcommittee, September 2026. \href{https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5j---dayton_aes.pdf}{Source link}.
+\bibitem{dlc} Duquesne Light Company. Large load adjustment. PJM Load Analysis Subcommittee, September 2026. \href{https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5g---duquesne.pdf}{Source link}.
+\bibitem{exc} Exelon. 2027 PJM large load submission. PJM Load Analysis Subcommittee, September 29, 2026. \href{https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5i---exelon.pdf}{Source link}.
+\bibitem{novec} Northern Virginia Electric Cooperative. Large load adjustment request. PJM Load Analysis Subcommittee, September 29, 2026. \href{https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5b---novec.pdf}{Source link}.
+\bibitem{dom} Dominion Energy. Data center large load adjustment, letter to the PJM Load Analysis Team, January 6, 2026. \href{https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/dominion-documentation.pdf}{Source link}.
+\bibitem{aep} Ohio Power Company (AEP Ohio). Schedule DCT (Data Center Tariff), P.U.C.O. No. 22, Sheets 223-1 to 223-8, effective August 28, 2026. \href{https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/December_2026_Ohio_Power_Tariff_Book.pdf}{Source link}.
+\bibitem{gs5} Virginia Electric and Power Company. Terms and Conditions, Section XXVII, and Rate Schedule GS-5. Virginia State Corporation Commission, Case No. PUR-2025-00058, accepted October 14, 2026. \href{https://www.scc.virginia.gov/docketsearch/DOCS/8f5h01\%21.PDF}{Source link}.
+\bibitem{brady13} G. A. Brady, N. Kapur, J. L. Summers, and H. M. Thompson. A case study and critical assessment in calculating power usage effectiveness for a data centre. \textit{Energy Conversion and Management}, 76:155--161, 2013. doi:\href{https://doi.org/10.1016/j.enconman.2013.07.035}{10.1016/j.enconman.2013.07.035}.
+\end{thebibliography}
+\end{document}

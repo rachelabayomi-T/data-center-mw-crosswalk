@@ -1,0 +1,6 @@
+filing,year,capacity_mw,demand_mw,ratio,source
+"AES Ohio, 2026 forecast",2033,6335,4435,0.7,AES26
+"AES Ohio, 2027 forecast",2033,6485,6485,1.0,AES27
+"Duquesne Light, 2027 forecast",2047,186,130,0.699,DLC
+"ComEd, 2027 forecast",2047,10475,7482,0.714,EXC
+"PECO, 2027 forecast",2047,1550,1195,0.771,EXC

@@ -1,0 +1,16 @@
+{
+  "_comment": "Name, ORCID and affiliation used by every file in this project. Edit here only.",
+  "authors": [
+    {
+      "name": "Rachael Abayomi",
+      "family": "Abayomi",
+      "given": "Rachael",
+      "orcid": "0009-0004-4254-7685",
+      "email": "Rachael_abayomi@berkeley.edu",
+      "affiliation": "Independent Researcher, Seattle, Washington, USA",
+      "roles": ["Conceptualization", "Methodology", "Validation", "Writing - review and editing"],
+      "corresponding": true
+    }
+  ],
+  "collaborators": []
+}

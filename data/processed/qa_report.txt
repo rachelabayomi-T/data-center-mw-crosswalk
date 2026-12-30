@@ -1,0 +1,91 @@
+QA report. Plain meaning: each line says whether a definition or number was found in its source document.
+
+PASS  D1 IT design capacity (survey threshold) | 'IT design capacity of at least 1' | fr_public_inspection.pdf p.2
+PASS  D2 IT Design Capacity (Item 8) | 'absolute upper limit of IT load' | eia872_instructions.pdf p.10
+PASS  D3 Final IT Design Capacity (Item 13) | 'Final IT Design Capacity cannot exceed Final' | eia872_instructions.pdf p.11
+PASS  Q1 Requested peak demand | 'Requested peak demand' | puct_25.194_final.pdf p.2
+PASS  Q2 Large load queue total | 'all time non-simultaneous' | ercot_llwg_june.pptx p.slides
+PASS  Q3 Requested grid demand (October 2026 responses) | 'subtly different definitions' | ercot_impact_dec2026.pdf p.12
+PASS  Q4 Approved to Energize | 'have received Approval to Energize' | ercot_llwg_june.pptx p.slides
+PASS  Q5 Capacity (large load adjustment) | 'Capacity here refers to facility size' | pjm_m19.pdf p.28
+PASS  Q6 Large Load (proposed tariff definition) | 'cumulative peak load of' | ferc_er26-3515.pdf p.6
+PASS  C1 Total Contracted Facility Load (Item 11) | 'contractually allowed to draw' | eia872_instructions.pdf p.10
+PASS  C6 Final Total Contracted Facility Load (Item 12) | 'Use the same definition of Total Contracted' | eia872_instructions.pdf p.11
+PASS  C2 Contracted peak demand | 'ultimately allocated by ERCOT' | puct_25.194_final.pdf p.1
+PASS  C3 Contract Capacity | 'mutually agreed amount of monthly peak load' | aep_tariff_dec2026.pdf p.113
+PASS  C4 Contracted demand / kVA capacity of normal facilities | 'normal facilities required to serve' | dominion_gs5.pdf p.4
+PASS  C5 Contracted capacity | 'nameplate capacity of the building' | pjm_novec.pdf p.8
+PASS  M1 Actual Average Peak Load (Item 14) | 'average of the monthly peak megawatt demand' | eia872_instructions.pdf p.11
+PASS  M2 Actual Average IT Peak Load (Item 15) | 'demand consumed only by the IT equipment' | eia872_instructions.pdf p.11
+PASS  M3 Monthly billing demand | '57,500 kW plus 100%' | aep_tariff_dec2026.pdf p.116
+PASS  M4 Transmission demand billed | 'Seventy-five percent of the highest kW' | dominion_gs5.pdf p.169
+PASS  M5 All-time non-simultaneous peak ('Observed Energized') | 'observed to be operational' | ercot_llwg_june.pptx p.slides
+PASS  M6 Non-simultaneous monthly peak | 'sum of the maximum value for each individual load' | ercot_llwg_june.pptx p.slides
+PASS  M7 Simultaneous monthly peak | 'maximum value of the sum of all' | ercot_llwg_june.pptx p.slides
+PASS  M8 Demand (large load adjustment) | 'ratio of demand to capacity' | pjm_m19.pdf p.31
+PASS  number/phrase '4,004 MW' in ercot_tac_mar.pptx
+PASS  number/phrase '3,522 MW' in ercot_tac_mar.pptx
+PASS  number/phrase '9,042 MW' in ercot_tac_mar.pptx
+PASS  number/phrase '4008 MW' in ercot_llwg_apr.pptx
+PASS  number/phrase '3701 MW' in ercot_llwg_apr.pptx
+PASS  number/phrase '9062 MW' in ercot_llwg_may.pptx
+PASS  number/phrase '3900 MW' in ercot_llwg_may.pptx
+PASS  number/phrase '3701 MW' in ercot_llwg_may.pptx
+PASS  number/phrase 'tickets being identified as cancelled or duplicate' in ercot_llwg_june.pptx
+PASS  number/phrase '4,833 MW' in ercot_moo_2026-11.pdf
+PASS  number/phrase '9,456 MW' in ercot_moo_2026-11.pdf
+PASS  number/phrase 'was 1.32 in 2024' in epri_pi2026.pdf
+PASS  number/phrase 'IT Design Capacity cannot exceed Total Contracted Facility Load (item 11)' in eia872_instructions.pdf
+PASS  number/phrase 'typically 15 or 30 minutes' in eia872_instructions.pdf
+PASS  number/phrase 'met by any on-site generation' in eia872_instructions.pdf
+PASS  number/phrase 'applies to the campus total' in eia872_instructions.pdf
+PASS  number/phrase 'PUE is calculated by EIA' in eia872_instructions.pdf
+PASS  number/phrase 'multiplying the kVA by the power factor' in eia872_instructions.pdf
+PASS  number/phrase 'They do not stop you from submitting' in eia872_form.xlsx
+PASS  number/phrase 'IT Design Capacity exceeds Item 11' in eia872_form.xlsx
+PASS  number/phrase 'Campus IT Design Capacity (sum of buildings)' in eia872_form.xlsx
+PASS  number/phrase '8927 MW' in ercot_llwg_june.pptx
+PASS  number/phrase '3900 MW' in ercot_llwg_june.pptx
+PASS  number/phrase '3675 MW' in ercot_llwg_june.pptx
+PASS  number/phrase '9,456 MW' in ercot_moo_2026-07.pdf
+PASS  number/phrase '4,370 MW' in ercot_moo_2026-07.pdf
+PASS  number/phrase '4,316 MW' in ercot_moo_2026-08.pdf
+PASS  number/phrase '4,132 MW' in ercot_moo_2026-09.pdf
+PASS  number/phrase '9,456 MW' in ercot_moo_2026-10.pdf
+PASS  number/phrase '5,115 MW' in ercot_moo_2026-10.pdf
+PASS  number/phrase '6335 0 4435' in pjm_aes2026.pdf
+PASS  number/phrase '6,485 MW' in pjm_aes2027.pdf
+PASS  number/phrase 'capacity and demand values are identical' in pjm_aes2027.pdf
+PASS  number/phrase '1,145 MW' in pjm_duq.pdf
+PASS  number/phrase '186 186' in pjm_duq.pdf
+PASS  number/phrase '130 130' in pjm_duq.pdf
+PASS  number/phrase '9.5% to 27.5%' in pjm_duq.pdf
+PASS  number/phrase '10,475' in pjm_exelon.pdf
+PASS  number/phrase '7,482' in pjm_exelon.pdf
+PASS  number/phrase '1,550' in pjm_exelon.pdf
+PASS  number/phrase '1,195' in pjm_exelon.pdf
+PASS  number/phrase 'utilization rate of 70%' in pjm_duq.pdf
+PASS  number/phrase '70% (Default)' in pjm_exelon.pdf
+PASS  number/phrase '9.8 ESA + 7.1 CLOA + 30.1 ELOA' in pjm_dominion_doc.pdf
+PASS  number/phrase '16.6 GW' in pjm_dominion_doc.pdf
+PASS  number/phrase 'peak of 4 GW' in pjm_dominion_doc.pdf
+PASS  number/phrase '62% to 80%' in epri_pi2026.pdf
+PASS  number/phrase '44% to 54%' in ercot_impact_dec2026.pdf
+PASS  number/phrase '177.4 GW' in ercot_impact_dec2026.pdf
+PASS  number/phrase '184.3 GW' in ercot_impact_dec2026.pdf
+PASS  number/phrase '2027-01-26' in fr_api.json
+PASS  number/phrase 'In Year 1, 50% of Contract Capacity' in aep_tariff_dec2026.pdf
+PASS  number/phrase '15,000 kW plus 85%' in aep_tariff_dec2026.pdf
+PASS  number/phrase 'Effective: August 28, 2026' in aep_tariff_dec2026.pdf
+PASS  number/phrase '60% of the kVA' in dominion_gs5.pdf
+PASS  number/phrase 'Eighty-five percent of the Customer's contracted demand' in dominion_gs5.pdf
+PASS  number/phrase 'less than 69 kV' in dominion_gs5.pdf
+PASS  number/phrase 'effective 10/08/2026' in puct_25.194_final.pdf
+PASS  arithmetic: ERCOT status groups add to published total 466.5 GW
+PASS  arithmetic: Dominion contracts add to 47 GW
+PASS  arithmetic: AEP Ohio minimum at 75 MW equals 57.5 from both tariff bands
+PASS  arithmetic: Approved to Energize in June equals its two parts (3.2 + 5.7 GW, rounded)
+
+READ BY EYE from chart images on ERCOT slides 3 and 4 (not machine-checkable): 466,497 MW total and the six status-group values.
+
+TOTAL FAILURES: 0

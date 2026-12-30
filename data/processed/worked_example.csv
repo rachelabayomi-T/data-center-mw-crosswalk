@@ -1,0 +1,8 @@
+measure,mw,how
+IT design capacity,100,assumed
+Facility design load,130.0,100 x 1.3
+Requested and contracted (set equal to facility design),130.0,assumed
+Metered facility peak,91.0,130 x 0.7
+AEP Ohio billed minimum after ramp,110.5,Schedule DCT table
+Dominion transmission minimum,110.5,85% of contracted demand
+Dominion on-peak generation minimum,78.0,60% of contracted demand

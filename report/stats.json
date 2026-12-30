@@ -1,0 +1,124 @@
+{
+ "n_rows": 23,
+ "n_primary": 23,
+ "n_secondary": 0,
+ "fams": {
+  "IT design": 3,
+  "Requested": 6,
+  "Contracted": 6,
+  "Metered": 8
+ },
+ "q": {
+  "total": 466497,
+  "no_study": 257.6,
+  "review": 151.1,
+  "s94": 11.8,
+  "s95": 37.1,
+  "a2e_not_op": 3.2,
+  "observed": 5.7,
+  "a2e_june": 8927,
+  "nonsim_june": 3900,
+  "sim_june": 3675
+ },
+ "q_sum": 466.5,
+ "a2e": 9456,
+ "monthly": {
+  "June": 3900,
+  "July": 4370,
+  "August": 4316,
+  "September": 4132,
+  "October": 5115
+ },
+ "util_oct": 54.1,
+ "util_sep": 43.7,
+ "june_share": 0.84,
+ "month_mean": 4367,
+ "month_max": 5115,
+ "month_ratio": 85.4,
+ "sim_ratio": 94.2,
+ "alltime_vs_sim": 1.55,
+ "pjm": [
+  {
+   "filing": "AES Ohio, 2026 forecast",
+   "year": 2033,
+   "cap": 6335,
+   "dem": 4435,
+   "ratio": 0.7
+  },
+  {
+   "filing": "AES Ohio, 2027 forecast",
+   "year": 2033,
+   "cap": 6485,
+   "dem": 6485,
+   "ratio": 1.0
+  },
+  {
+   "filing": "Duquesne Light, 2027 forecast",
+   "year": 2047,
+   "cap": 186,
+   "dem": 130,
+   "ratio": 0.7
+  },
+  {
+   "filing": "ComEd, 2027 forecast",
+   "year": 2047,
+   "cap": 10475,
+   "dem": 7482,
+   "ratio": 0.71
+  },
+  {
+   "filing": "PECO, 2027 forecast",
+   "year": 2047,
+   "cap": 1550,
+   "dem": 1195,
+   "ratio": 0.77
+  }
+ ],
+ "dlc": {
+  "req": 1145,
+  "cap": 186,
+  "dem": 130,
+  "cap_pct": 16.2,
+  "dem_pct": 11.4
+ },
+ "dom": {
+  "esa": 9.8,
+  "cloa": 7.1,
+  "eloa": 30.1,
+  "total": 47,
+  "peak25": 4,
+  "fc46": 16.6,
+  "sum": 47.0,
+  "ratio": 41,
+  "fc_ratio": 35
+ },
+ "gen": {
+  "own": 50,
+  "contract": 80,
+  "util": 114
+ },
+ "ex": {
+  "IT": 100,
+  "R": 1.3,
+  "U": 0.7,
+  "PF": 0.95,
+  "fac": 130.0,
+  "met": 91.0,
+  "aep": 110.5,
+  "domt": 110.5,
+  "domg": 78.0,
+  "gap": 19.5,
+  "it_met": 91,
+  "kva": 136.8,
+  "dom_kva": 116.3,
+  "kva_pct": 5.3,
+  "ramp": [
+   65.0,
+   84.5,
+   104.0,
+   117.0
+  ],
+  "ramp_floor1": 55.2,
+  "aep_cap": 116.7
+ }
+}
